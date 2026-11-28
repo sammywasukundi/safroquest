@@ -80,15 +80,27 @@ export async function connectInjected(id: Exclude<WalletId, 'zunia'>): Promise<S
   if (typeof w.signArbitrary !== 'function' || typeof w.getKey !== 'function') throw new WalletError('unsupported');
   const chainId = chainIdFor(id);
   try {
-    // EightSaf uses the network chosen inside the extension, so we do not suggest a chain to it.
-    if (id !== 'eightsaf' && w.experimentalSuggestChain) await w.experimentalSuggestChain(chainInfo()).catch(() => undefined);
-    await w.enable(chainId);
+    // Ask the wallet directly first. Only if it does not know the chain do we suggest it, then retry.
+    // (This is also what Interchain Kit's generic Cosmos wallet does with window.eightsaf.)
+    try {
+      await w.enable(chainId);
+    } catch (first) {
+      if (!w.experimentalSuggestChain || /reject|denied|declin|cancel/i.test(String((first as Error)?.message))) throw first;
+      await w.experimentalSuggestChain({ ...chainInfo(), chainId });
+      await w.enable(chainId);
+    }
     const { bech32Address } = await w.getKey(chainId);
     return { kind: id, address: bech32Address, sign: (m) => w.signArbitrary(chainId, bech32Address, m).catch((e: unknown) => { throw mapError(e); }) };
   } catch (e) {
     throw mapError(e);
   }
 }
+
+const zuniaChain = () => ({
+  chainId: CHAIN.testnet.rpcChainId, chainName: 'Safrochain Testnet', rpc: CHAIN.testnet.rpc, rest: CHAIN.testnet.rest,
+  bip44: { coinType: 118 }, bech32Config: { bech32PrefixAccAddr: CHAIN.prefix },
+  currencies: [{ coinDenom: CHAIN.display, coinMinimalDenom: CHAIN.denom, coinDecimals: CHAIN.decimals }],
+});
 
 // --- Zunia (extension or phone pairing through @zunialab/sdk-web) ---------------
 export async function connectZunia(
@@ -106,6 +118,8 @@ export async function connectZunia(
       await session.connect({ ...options, prefer: 'native-ws', apiBase: 'https://api.zunialab.com' });
     } else if (!(await session.restore(options))) {
       await session.connect({ ...options, prefer: 'extension' });
+      // Zunia's registry lists mainnet (safrochain-1). A testnet must be suggested to the extension.
+      await session.suggestChain({ ...zuniaChain() }).catch(() => undefined);
     }
     const account = session.accounts[0];
     if (!account) throw new WalletError('failed', 'no account shared');

@@ -5,16 +5,18 @@ SafroQuest signs players in by asking their wallet to sign a short text (ADR-036
 | Wallet | How it connects | Chain ID used | Status |
 |---|---|---|---|
 | SafroQuest wallet (embedded) | Local key from a 12 or 24-word phrase, encrypted by your PIN | n/a | Tested (unit + browser) |
-| Keplr | `window.keplr`, chain suggested automatically | `safro-testnet-1` | Not tested with the real extension |
-| Leap | `window.leap`, same as Keplr | `safro-testnet-1` | Not tested with the real extension |
-| Cosmostation | `window.cosmostation.providers.keplr` | `safro-testnet-1` | Not tested with the real extension |
-| **EightSaf** | `window.eightsaf` (extension) | `safrochain-testnet-1` | Not tested. Assumes a Keplr-compatible API (`enable`, `getKey`, `signArbitrary`) |
-| **Zunia** | `@zunialab/sdk-web`: extension, or phone pairing with a QR code | `safro-testnet-1` | Not tested. Safrochain must be known to Zunia |
+| Keplr | `window.keplr`, chain suggested if unknown | `safro-testnet-1` | Signature code checked against Keplr's library; extension flow not tested |
+| Leap | `window.leap`, same as Keplr | `safro-testnet-1` | Same API as Keplr; extension flow not tested |
+| Cosmostation | `window.cosmostation.providers.keplr` | `safro-testnet-1` | Extension flow not tested |
+| **EightSaf** | `window.eightsaf` (extension) | `safrochain-testnet-1` | API shape confirmed from the Interchain Kit adapter source; extension flow not tested |
+| **Zunia** | `@zunialab/sdk-web`: extension, or phone pairing with a QR code | `safro-testnet-1` | Signature code checked against Zunia's own verifier (automated test); extension and phone not tested |
+
+Full results and a manual test protocol: [WALLET-VERIFICATION.md](WALLET-VERIFICATION.md).
 
 ## Things to verify with the real wallets
 
 1. **Chain IDs.** EightSaf lists testnet as `safrochain-testnet-1` with RPC chain ID `safro-testnet-1`. Keplr-style wallets need the ID the RPC node reports. Both are set in `packages/shared/src/chain.ts` and `apps/web/src/lib/wallets.ts`.
-2. **EightSaf API.** If the app says the wallet "does not offer message signing", EightSaf's provider differs from Keplr's. The EightSaf adapter in Interchain Kit (`@interchain-kit/eightsaf-extension`) is the fallback to integrate.
+2. **EightSaf API.** The Interchain Kit adapter for EightSaf uses the same Keplr-style methods, so our adapter should work. If it does not, `@interchain-kit/eightsaf-extension` is the fallback to integrate.
 3. **Zunia.** Phone pairing needs the chain registered in Zunia. The extension can add chains; the phone cannot.
 4. **Validator and consensus prefixes** used when suggesting the chain to Keplr/Leap follow the usual `addr_safrovaloper` pattern and are unconfirmed. Only the account prefix `addr_safro` comes from the Safrochain docs.
 5. **HD coin type** is assumed to be 118.

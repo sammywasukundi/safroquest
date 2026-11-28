@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-bg: #080b10;
+  --color-ink: #eef2f7;
+  --color-mute: #a3b0c2;
+  --color-sky: #38bdf8;
+  --color-teal: #2dd4bf;
+  --color-saf: #f2a413;
+  --animate-marquee: marquee 48s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+html { color-scheme: dark; background: var(--color-bg); }
+body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; border-radius: 6px; }
+
+/* Lenis recommended styles */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.mask-x { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee:hover .animate-marquee { animation-play-state: paused; }
+.pinned .panels { position: relative; height: 460px; }
+.pinned [data-panel] { position: absolute; inset: 0; }
+@media (prefers-reduced-motion: reduce) { .animate-marquee { animation: none; flex-wrap: wrap; } }
+
+.prose-sq { font-size: 18px; color: #dbe3ee; }
+.prose-sq h2 { font-size: 1.6rem; margin: 2.2rem 0 .6rem; color: var(--color-ink); letter-spacing: -.02em; }
+.prose-sq p { margin: 0 0 1.1rem; }
+.prose-sq a { color: var(--color-sky); text-underline-offset: 3px; }
+.prose-sq ul, .prose-sq ol { margin: 0 0 1.1rem 1.3rem; }
+.prose-sq li { margin-bottom: .35rem; }
+.prose-sq code { background: rgba(255,255,255,.08); padding: .1em .4em; border-radius: 6px; font-size: .9em; }
+.prose-sq pre { background: #0d131b; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 16px; overflow-x: auto; margin: 0 0 1.2rem; }
+.prose-sq pre code { background: none; padding: 0; font-size: .85em; }
+.prose-sq blockquote { border-left: 3px solid var(--color-teal); margin: 0 0 1.1rem; padding: .2rem 1rem; color: var(--color-mute); }

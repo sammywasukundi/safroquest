@@ -1,0 +1,5 @@
+Delete the whole folder: landing/   (replaced by apps/landing)
+
+landing/favicon.svg
+landing/index.html
+landing/og-image.png

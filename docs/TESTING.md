@@ -30,7 +30,7 @@ Windows forwards `localhost` into WSL2, so <http://localhost:5173> works from yo
 ## 3. Automated tests
 
 ```bash
-npm test           # shared (wallet, ADR-036) and API (auth, engine, admin): 16 tests
+npm test           # shared (wallet, ADR-036) and API (auth, engine, admin): 17 tests
 npm run typecheck
 npm run build
 ```
@@ -57,3 +57,14 @@ The rest of the app works without it. Test SAF: use the faucet button in the Wal
 ## 7. Reset everything
 
 Stop the API, delete `apps/api/data/db.json`, and clear site data in the browser (this also erases the local wallet, so keep your phrase).
+
+## 8. The showcase site and blog
+
+```bash
+npm run dev:landing      # http://localhost:5174 (hot reload)
+npm run build:landing    # production build in apps/landing/dist
+npm run preview -w @safroquest/landing
+```
+
+Blog posts are Markdown files in `apps/landing/src/posts`, named `NN-slug.en.md` and `NN-slug.fr.md`, with a small header (`title`, `date`, `tags`, `excerpt`).
+The site uses hash routes (`/#/blog`), so it works on any static host without server rewrites.

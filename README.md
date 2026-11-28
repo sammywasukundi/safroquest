@@ -7,7 +7,7 @@ Players create a wallet (or connect one), answer questions that never repeat wit
 *Guardian*, and contribute translations and reviews to the ecosystem.
 
 > Status: **V1** (local, testnet-oriented). Independent community project, not an official Safrochain product.
-> Français : voir [README.fr.md](README.fr.md). Landing page: [`landing/`](landing/index.html).
+> Français : voir [README.fr.md](README.fr.md). Showcase site and blog: [`apps/landing`](apps/landing).
 
 ## What V1 includes
 
@@ -40,7 +40,8 @@ Open <http://localhost:5173>. The API runs on port 8787. In development the **fi
 (Settings, then "Open back-office"). Full testing guide, including phone, wallets and Windows/WSL: [docs/TESTING.md](docs/TESTING.md).
 
 ```bash
-npm test            # unit and API tests (16)
+npm run dev:landing # showcase site and blog on http://localhost:5174
+npm test            # unit and API tests (17)
 npm run typecheck   # TypeScript, all packages
 npm run build       # production build of the web app
 ```
@@ -52,7 +53,7 @@ apps/web         React + TypeScript + Vite PWA (auth, game, wallet, settings, ad
 apps/api         Fastify API (challenge/signature auth, quests, dashboard, community, admin), JSON file store
 packages/shared  Chain constants, BIP-39 wallet (12/24), ADR-036 sign/verify, ranks (used by web and api)
 contracts/       CosmWasm QuestRegistry (Rust)
-landing/         Static showcase page (EN/FR) with Open Graph image
+apps/landing     Showcase site and blog (React, Tailwind, Motion, GSAP, Lenis), EN/FR
 docs/            Testing, wallets, notifications, V1 scope
 ```
 
@@ -76,3 +77,5 @@ V1.2 On-chain registry and badges (CW721), weekly draw, Web Push. See the full s
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+
