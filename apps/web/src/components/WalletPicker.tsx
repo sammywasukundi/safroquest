@@ -4,13 +4,14 @@ import { ApiError } from '../lib/api';
 import { WALLETS, WalletError, connectInjected, connectZunia, isInstalled, qrSvg, type Signer, type WalletId } from '../lib/wallets';
 
 /** Lets the player pick an external wallet, then hands a ready-to-sign Signer to the caller. */
-export function WalletPicker({ onSigner }: { onSigner: (s: Signer) => Promise<void> }) {
+export function WalletPicker({ onSigner, excludeWallets = [] }: { onSigner: (s: Signer) => Promise<void>; excludeWallets?: WalletId[] }) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [missing, setMissing] = useState<WalletId | null>(null);
   const [zunia, setZunia] = useState(false);
   const [qr, setQr] = useState<{ svg?: string; code?: string } | null>(null);
+  const wallets = WALLETS.filter((wallet) => !excludeWallets.includes(wallet.id));
 
   const explain = (e: unknown, id: WalletId) => {
     const name = WALLETS.find((w) => w.id === id)?.name ?? id;
@@ -31,7 +32,7 @@ export function WalletPicker({ onSigner }: { onSigner: (s: Signer) => Promise<vo
   return (
     <div>
       <div className="wallets">
-        {WALLETS.map((w) => (
+        {wallets.map((w) => (
           <button key={w.id} type="button" className="choice" disabled={busy !== null}
             onClick={() => (w.id === 'zunia' ? setZunia((z) => !z) : void run(w.id, () => connectInjected(w.id as Exclude<WalletId, 'zunia'>)))}>
             <b>{w.name}</b>

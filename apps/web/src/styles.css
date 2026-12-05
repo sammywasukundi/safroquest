@@ -65,6 +65,7 @@ textarea{resize:vertical}
 .phrase{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .phrase div{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px;font-size:14px;display:flex;gap:6px}
 .phrase i{font-style:normal;color:var(--mu);min-width:18px}
+.phrase-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .blur{filter:blur(7px);user-select:none}
 .warn{background:var(--tint);border:1px solid var(--ac);border-radius:12px;padding:12px;font-size:14px;margin:10px 0}
 .wallets{display:grid;grid-template-columns:1fr 1fr;gap:8px}

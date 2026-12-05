@@ -98,7 +98,7 @@ export function Login() {
               <button className="btn ghost" onClick={() => { setRestore(true); setPin(''); setError(''); }}>{t('auth.restore')}</button>
             )}
 
-            {!restore && (<><h2>{t('auth.external')}</h2><WalletPicker onSigner={(s) => enter(s)} /></>)}
+            {!restore && (<><h2>{t('auth.external')}</h2><WalletPicker excludeWallets={['leap', 'cosmostation']} onSigner={(s) => enter(s)} /></>)}
             {error && <p className="err" role="alert">{error}</p>}
             <p className="sub">{t('auth.newHere')} <Link to="/signup">{t('welcome.create')}</Link></p>
           </div>

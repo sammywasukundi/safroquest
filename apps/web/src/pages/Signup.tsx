@@ -22,6 +22,7 @@ export function Signup() {
   const [words, setWords] = useState<WordCount>(12);
   const [phrase, setPhrase] = useState('');
   const [shown, setShown] = useState(true);
+  const [copyState, setCopyState] = useState<'copied' | 'error' | null>(null);
   const [answers, setAnswers] = useState<string[]>(['', '', '']);
   const [pin, setPin] = useState('');
   const [pin2, setPin2] = useState('');
@@ -42,6 +43,16 @@ export function Signup() {
   };
 
   const validName = () => { if (!USERNAME.test(username)) { setError(t('auth.usernameInvalid')); return false; } setError(''); return true; };
+
+  const copyPhrase = async () => {
+    try {
+      await navigator.clipboard.writeText(phrase);
+      setCopyState('copied');
+      window.setTimeout(() => setCopyState(null), 2000);
+    } catch {
+      setCopyState('error');
+    }
+  };
 
   const finishEmbedded = async () => {
     if (pin.length < 6) return setError(t('auth.pinShort'));
@@ -78,6 +89,7 @@ export function Signup() {
             <button className="choice" onClick={() => validName() && setStep('wallets')}><b>{t('auth.external')}</b>{t('auth.externalDesc')}</button>
             {error && <p className="err" role="alert">{error}</p>}
             <p className="sub">{t('auth.haveAccount')} <Link to="/login">{t('welcome.login')}</Link></p>
+            <Link className="link" to="/welcome">{t('common.back')}</Link>
           </div>
         )}
 
@@ -103,7 +115,11 @@ export function Signup() {
             <div className={`phrase ${shown ? '' : 'blur'}`} aria-label={t('auth.phraseTitle')}>
               {phrase.split(' ').map((w, i) => <div key={i}><i>{i + 1}</i>{w}</div>)}
             </div>
-            <button className="link" onClick={() => setShown((s) => !s)}>{shown ? t('auth.phraseHide') : t('auth.phraseShow')}</button>
+            <div className="phrase-actions" aria-live="polite">
+              <button className="link" onClick={() => setShown((s) => !s)}>{shown ? t('auth.phraseHide') : t('auth.phraseShow')}</button>
+              <button className="link" onClick={() => void copyPhrase()}>{copyState === 'copied' ? t('common.copied') : t('common.copy')}</button>
+            </div>
+            {copyState === 'error' && <p className="err" role="alert">{t('auth.copyFailed')}</p>}
             <button className="btn" onClick={() => { setAnswers(['', '', '']); setError(''); setStep('verify'); }}>{t('auth.written')}</button>
           </div>
         )}
