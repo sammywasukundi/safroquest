@@ -10,7 +10,7 @@ export function Welcome() {
   if (user) return <Navigate to="/" replace />;
   return (
     <div className="shell">
-      <main className="page plain">
+      <main className="page plain welcome-page">
         <div className="top"><div className="spacer" />
           <div className="seg" role="group" aria-label="Language" style={{ width: 130 }}>
             {(['en', 'fr'] as const).map((l) => (
@@ -18,13 +18,17 @@ export function Welcome() {
             ))}
           </div>
         </div>
-        <div className="hero">
-          <Logo size={96} />
+        <div className="hero welcome-hero">
+          <div className="welcome-mark"><Logo size={82} /></div>
           <h1><Brand /></h1>
           <p style={{ fontWeight: 700, color: 'var(--ink)', fontSize: 18, marginTop: 8 }}>{t('welcome.tagline')}</p>
           <p>{t('welcome.sub')}</p>
         </div>
-        <div className="steps"><div>① {t('welcome.learn')}</div><div>② {t('welcome.prove')}</div><div>③ {t('welcome.build')}</div></div>
+        <ol className="steps" aria-label={t('welcome.tagline')}>
+          <li><span className="step-number" aria-hidden="true">1</span><span>{t('welcome.learn')}</span></li>
+          <li><span className="step-number" aria-hidden="true">2</span><span>{t('welcome.prove')}</span></li>
+          <li><span className="step-number" aria-hidden="true">3</span><span>{t('welcome.build')}</span></li>
+        </ol>
         <Link className="btn" to="/signup">{t('welcome.create')}</Link>
         <Link className="btn ghost" to="/login">{t('welcome.login')}</Link>
         <p className="sub" style={{ textAlign: 'center', marginTop: 18 }}>{t('welcome.prototype')}</p>

@@ -74,8 +74,15 @@ textarea{resize:vertical}
 .hero{text-align:center;padding:28px 0 12px}
 .hero svg{margin-bottom:12px}
 .hero p{color:var(--mu)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
-.steps div{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 6px;text-align:center;font-weight:700;font-size:14px}
+.welcome-hero{padding:10px 0 8px}
+.welcome-hero h1{font-size:30px}
+.welcome-hero .welcome-mark{display:grid;place-items:center;width:128px;height:128px;margin:0 auto 14px;border:1px solid var(--ln);border-radius:40px;background:var(--tint)}
+.welcome-hero .welcome-mark svg{margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 22px;padding:0;list-style:none}
+.steps li{display:flex;min-width:0;min-height:112px;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:10px 4px;border:1px solid var(--ln);border-radius:18px;background:var(--sf);text-align:center;font-size:13px;font-weight:700;line-height:1.2}
+.step-number{display:grid;width:44px;height:44px;flex:none;place-items:center;border:3px solid var(--sf);border-radius:50%;background:var(--pr);color:var(--onp);font-size:21px;font-weight:800;line-height:1}
+.steps li:nth-child(2) .step-number{background:#0F766E}
+.steps li:nth-child(3) .step-number{background:#7C3AED;color:#fff}
 
 .ring{position:relative;width:96px;height:96px;flex:none}
 .ring svg{transform:rotate(-90deg)}

@@ -3,7 +3,7 @@ export const REPO = 'https://github.com/sammywasukundi/safroquest';
 export const DOCS = (f: string) => `${REPO}/blob/main/docs/${f}`;
 
 export interface Content {
-  nav: { game: string; map: string; platforms: string; trust: string; developers: string; blog: string; faq: string; menu: string };
+  nav: { game: string; map: string; platforms: string; trust: string; developers: string; blog: string; faq: string; menu: string; toTop: string };
   hero: { badge: string; h1: [string, string, string]; lead: string; cta1: string; cta2: string; status: { label: string; live: boolean }[]; phone: { rank: string; level: string; xp: string; daily: string; seconds: string; streak: string; days: string } };
   numbers: { title: string; sub: string; items: { value: number; label: string; hint: string }[]; measuredTitle: string; measured: { k: string; v: string }[] };
   how: { title: string; sub: string; steps: { n: string; title: string; body: string }[]; learn: { q: string; opts: string[]; source: string }; prove: { xp: string; up: string; badge: string; soon: string }; build: { task: string; text: string; review: string; soon: string } };
@@ -19,7 +19,7 @@ export interface Content {
 }
 
 const en: Content = {
-  nav: { game: 'Game', map: 'Ranks', platforms: 'Platforms', trust: 'Trust', developers: 'Developers', blog: 'Blog', faq: 'FAQ', menu: 'Menu' },
+  nav: { game: 'Game', map: 'Ranks', platforms: 'Platforms', trust: 'Trust', developers: 'Developers', blog: 'Blog', faq: 'FAQ', menu: 'Menu', toTop: 'Scroll to top' },
   hero: {
     badge: 'V1 · open source · Safrochain testnet',
     h1: ['Learn Safrochain.', 'Prove it.', 'Help build it.'],
@@ -114,7 +114,7 @@ const en: Content = {
 };
 
 const fr: Content = {
-  nav: { game: 'Jeu', map: 'Rangs', platforms: 'Plateformes', trust: 'Confiance', developers: 'Développeurs', blog: 'Blog', faq: 'FAQ', menu: 'Menu' },
+  nav: { game: 'Jeu', map: 'Rangs', platforms: 'Plateformes', trust: 'Confiance', developers: 'Développeurs', blog: 'Blog', faq: 'FAQ', menu: 'Menu', toTop: 'Retour en haut' },
   hero: {
     badge: 'V1 · open source · testnet Safrochain',
     h1: ['Apprends Safrochain.', 'Prouve-le.', 'Aide à la construire.'],

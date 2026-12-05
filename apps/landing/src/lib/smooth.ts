@@ -27,5 +27,9 @@ export function scrollToId(id: string) {
   if (lenis) lenis.scrollTo(el, { offset: -72 });
   else el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
 }
+export const scrollToTop = () => {
+  if (lenis) lenis.scrollTo(0);
+  else window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+};
 export const scrollTop = () => { if (lenis) lenis.scrollTo(0, { immediate: true }); else window.scrollTo(0, 0); };
 export { gsap, ScrollTrigger };

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Nav } from './components/Nav';
+import { ScrollToTop } from './components/ScrollToTop';
 import { LangProvider } from './lib/lang';
 import { ScrollTrigger, scrollTop, useSmoothScroll } from './lib/smooth';
 import { BlogIndex, BlogPost } from './pages/Blog';
@@ -23,6 +24,7 @@ function Shell() {
         </Routes>
       </main>
       <Footer />
+      <ScrollToTop />
     </>
   );
 }
