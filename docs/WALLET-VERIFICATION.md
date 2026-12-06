@@ -22,12 +22,12 @@ Reproduce check 1 to 4: `npm i --no-save @keplr-wallet/cosmos @keplr-wallet/cryp
 
 ## Field results
 
-- **EightSaf, first real run:** `experimentalSuggestChain: chain "safrochain-testnet-1" is not supported. This wallet only supports "safrochain-1".` The adapter now signs in under `safrochain-1` (off-chain signature, no funds involved) and is tested against fake wallets that reproduce this error.
+- **EightSaf, first real run:** `experimentalSuggestChain: chain "safrochain-testnet-1" is not supported. This wallet only supports "safrochain-1".` The adapter now signs in under `safrochain-1` (off-chain signature, no funds involved) and is tested against fake wallets that reproduce this error. **Re-tested by the author with the real extension: sign-in passes.**
 
 ## Not verified (needs a real extension and network)
 
 - The real popups and prompts of Keplr, Leap, Cosmostation, EightSaf and Zunia (extension and phone).
-- Whether the fixed EightSaf adapter now connects (needs the author's re-test), and the exact shape Zunia expects for a suggested testnet.
+- The exact shape Zunia expects for a suggested testnet.
 - Safrochain testnet endpoints (unreachable from the sandbox), Ledger-backed accounts, HD coin type 118, validator prefixes.
 - Whether EightSaf imports a 12-word phrase (its store listing documents 24 words).
 
@@ -45,5 +45,5 @@ Reproduce check 1 to 4: `npm i --no-save @keplr-wallet/cosmos @keplr-wallet/cryp
 | Keplr | | n/a | | |
 | Leap | | | | |
 | Cosmostation | | | | |
-| EightSaf | Failed once (testnet ID refused: "only supports safrochain-1"). Adapter fixed to use `safrochain-1`; re-test needed | n/a | `safrochain-1` expected | Dec 2026, author's first run |
+| EightSaf | **Works** (extension). First run failed (testnet ID refused: "only supports safrochain-1"); after the fix to `safrochain-1`, sign-in passes | n/a | `safrochain-1` | Dec 2026, confirmed by the author |
 | Zunia | | | | |
