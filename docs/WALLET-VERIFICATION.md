@@ -20,10 +20,14 @@ Reproduce check 1 to 4: `npm i --no-save @keplr-wallet/cosmos @keplr-wallet/cryp
 - **EightSaf** is reached as `window.eightsaf`. The Interchain Kit adapter for EightSaf (hyperweb-io/interchain-kit, pull request 44) wraps it with the generic Cosmos wallet class, which calls Keplr-style methods: `enable`, `getKey`, `signArbitrary`, `experimentalSuggestChain`. This is the same interface SafroQuest uses. The pull request's merge status was not checked.
 - **Zunia**: its SDK exposes `signArbitrary(chainId, signer, data)`. Its website lists Safrochain mainnet (`safrochain-1`) and says testnets must be suggested at runtime. Phone pairing cannot add a chain, so the testnet only works through the extension unless the Zunia team adds it.
 
+## Field results
+
+- **EightSaf, first real run:** `experimentalSuggestChain: chain "safrochain-testnet-1" is not supported. This wallet only supports "safrochain-1".` The adapter now signs in under `safrochain-1` (off-chain signature, no funds involved) and is tested against fake wallets that reproduce this error.
+
 ## Not verified (needs a real extension and network)
 
 - The real popups and prompts of Keplr, Leap, Cosmostation, EightSaf and Zunia (extension and phone).
-- Whether EightSaf accepts our chain suggestion or ignores it, and the exact shape Zunia expects for a suggested testnet.
+- Whether the fixed EightSaf adapter now connects (needs the author's re-test), and the exact shape Zunia expects for a suggested testnet.
 - Safrochain testnet endpoints (unreachable from the sandbox), Ledger-backed accounts, HD coin type 118, validator prefixes.
 - Whether EightSaf imports a 12-word phrase (its store listing documents 24 words).
 
@@ -41,5 +45,5 @@ Reproduce check 1 to 4: `npm i --no-save @keplr-wallet/cosmos @keplr-wallet/cryp
 | Keplr | | n/a | | |
 | Leap | | | | |
 | Cosmostation | | | | |
-| EightSaf | | n/a | | |
+| EightSaf | Failed once (testnet ID refused: "only supports safrochain-1"). Adapter fixed to use `safrochain-1`; re-test needed | n/a | `safrochain-1` expected | Dec 2026, author's first run |
 | Zunia | | | | |

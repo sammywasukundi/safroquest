@@ -30,7 +30,7 @@ Windows forwards `localhost` into WSL2, so <http://localhost:5173> works from yo
 ## 3. Automated tests
 
 ```bash
-npm test           # shared (wallet, ADR-036) and API (auth, engine, admin): 17 tests
+npm test           # shared (wallet, ADR-036) and API (auth, engine, admin), wallet adapters: 22 tests
 npm run typecheck
 npm run build
 ```

@@ -8,10 +8,19 @@ SafroQuest signs players in by asking their wallet to sign a short text (ADR-036
 | Keplr | `window.keplr`, chain suggested if unknown | `safro-testnet-1` | Signature code checked against Keplr's library; extension flow not tested |
 | Leap | `window.leap`, same as Keplr | `safro-testnet-1` | Same API as Keplr; extension flow not tested |
 | Cosmostation | `window.cosmostation.providers.keplr` | `safro-testnet-1` | Extension flow not tested |
-| **EightSaf** | `window.eightsaf` (extension) | `safrochain-testnet-1` | API shape confirmed from the Interchain Kit adapter source; extension flow not tested |
+| **EightSaf** | `window.eightsaf` (extension) | `safrochain-1` (see below) | First real test by the author: it refused `safrochain-testnet-1`. Adapter now uses `safrochain-1`; re-test needed |
 | **Zunia** | `@zunialab/sdk-web`: extension, or phone pairing with a QR code | `safro-testnet-1` | Signature code checked against Zunia's own verifier (automated test); extension and phone not tested |
 
 Full results and a manual test protocol: [WALLET-VERIFICATION.md](WALLET-VERIFICATION.md).
+
+## Field report: EightSaf
+
+First real test (author, December 2026) failed with: `experimentalSuggestChain: chain "safrochain-testnet-1" is not supported. This wallet only supports "safrochain-1".`
+
+What it means: through its dApp API, this EightSaf version only accepts the mainnet chain ID `safrochain-1` and refuses chain suggestions, even though its store listing documents a testnet.
+Sign-in is an off-chain ADR-036 signature (empty `chain_id`, no transaction), so signing under `safrochain-1` moves no funds and gives the same address (same key, same `addr_safro` prefix).
+
+Fix: the adapter tries `safrochain-1` first, never suggests a chain to EightSaf, falls back to the testnet ID, and follows any chain the wallet names in an "only supports" error. It is covered by tests against fake wallets (`apps/web/src/lib/wallets.test.ts`), which reproduce the exact error. The real extension has not been re-tested after the fix.
 
 ## Things to verify with the real wallets
 

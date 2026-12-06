@@ -3,7 +3,7 @@ export const REPO = 'https://github.com/sammywasukundi/safroquest';
 export const DOCS = (f: string) => `${REPO}/blob/main/docs/${f}`;
 
 export interface Content {
-  nav: { game: string; map: string; platforms: string; trust: string; developers: string; blog: string; faq: string; menu: string; toTop: string };
+  nav: { game: string; map: string; platforms: string; trust: string; developers: string; blog: string; faq: string; menu: string };
   hero: { badge: string; h1: [string, string, string]; lead: string; cta1: string; cta2: string; status: { label: string; live: boolean }[]; phone: { rank: string; level: string; xp: string; daily: string; seconds: string; streak: string; days: string } };
   numbers: { title: string; sub: string; items: { value: number; label: string; hint: string }[]; measuredTitle: string; measured: { k: string; v: string }[] };
   how: { title: string; sub: string; steps: { n: string; title: string; body: string }[]; learn: { q: string; opts: string[]; source: string }; prove: { xp: string; up: string; badge: string; soon: string }; build: { task: string; text: string; review: string; soon: string } };
@@ -19,7 +19,7 @@ export interface Content {
 }
 
 const en: Content = {
-  nav: { game: 'Game', map: 'Ranks', platforms: 'Platforms', trust: 'Trust', developers: 'Developers', blog: 'Blog', faq: 'FAQ', menu: 'Menu', toTop: 'Scroll to top' },
+  nav: { game: 'Game', map: 'Ranks', platforms: 'Platforms', trust: 'Trust', developers: 'Developers', blog: 'Blog', faq: 'FAQ', menu: 'Menu' },
   hero: {
     badge: 'V1 · open source · Safrochain testnet',
     h1: ['Learn Safrochain.', 'Prove it.', 'Help build it.'],
@@ -82,7 +82,7 @@ const en: Content = {
     title: 'Check it. Do not take our word.',
     sub: 'A learning game should earn trust, so here is what is real today.',
     todayTitle: 'Available today',
-    today: ['Source code under the MIT licence', '17 automated tests, including wallet and signature checks', 'Self-custody: your phrase is encrypted on your device with your PIN', 'Sign-in by signature, with one-use challenges that expire in 5 minutes', 'Signature code cross-checked against Keplr’s and Zunia’s reference code'],
+    today: ['Source code under the MIT licence', '22 automated tests, including wallet and signature checks', 'Self-custody: your phrase is encrypted on your device with your PIN', 'Sign-in by signature, with one-use challenges that expire in 5 minutes', 'Signature code cross-checked against Keplr’s and Zunia’s reference code'],
     plannedTitle: 'Planned, not done',
     planned: ['Tests with the real wallet extensions', 'On-chain XP registry and badges (contract written, not yet compiled)', 'Independent security review before any real funds', 'AI-assisted questions with human review', 'An official domain for the app'],
     verifyTitle: 'Verify the real SafroQuest',
@@ -114,7 +114,7 @@ const en: Content = {
 };
 
 const fr: Content = {
-  nav: { game: 'Jeu', map: 'Rangs', platforms: 'Plateformes', trust: 'Confiance', developers: 'Développeurs', blog: 'Blog', faq: 'FAQ', menu: 'Menu', toTop: 'Retour en haut' },
+  nav: { game: 'Jeu', map: 'Rangs', platforms: 'Plateformes', trust: 'Confiance', developers: 'Développeurs', blog: 'Blog', faq: 'FAQ', menu: 'Menu' },
   hero: {
     badge: 'V1 · open source · testnet Safrochain',
     h1: ['Apprends Safrochain.', 'Prouve-le.', 'Aide à la construire.'],
@@ -177,7 +177,7 @@ const fr: Content = {
     title: 'Vérifiez. Ne nous croyez pas sur parole.',
     sub: 'Un jeu d’apprentissage doit mériter la confiance : voici ce qui est réel aujourd’hui.',
     todayTitle: 'Disponible aujourd’hui',
-    today: ['Code source sous licence MIT', '17 tests automatisés, dont des contrôles de wallet et de signature', 'Auto-garde : votre phrase est chiffrée sur votre appareil par votre PIN', 'Connexion par signature, avec des défis à usage unique qui expirent en 5 minutes', 'Code de signature comparé au code de référence de Keplr et de Zunia'],
+    today: ['Code source sous licence MIT', '22 tests automatisés, dont des contrôles de wallet et de signature', 'Auto-garde : votre phrase est chiffrée sur votre appareil par votre PIN', 'Connexion par signature, avec des défis à usage unique qui expirent en 5 minutes', 'Code de signature comparé au code de référence de Keplr et de Zunia'],
     plannedTitle: 'Prévu, pas fait',
     planned: ['Tests avec les vraies extensions de wallet', 'Registre d’XP et badges sur la blockchain (contrat écrit, pas encore compilé)', 'Revue de sécurité indépendante avant tout fonds réel', 'Questions assistées par IA avec relecture humaine', 'Un domaine officiel pour l’application'],
     verifyTitle: 'Vérifier le vrai SafroQuest',

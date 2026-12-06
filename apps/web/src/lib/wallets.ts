@@ -47,10 +47,15 @@ const injected = (id: WalletId): KeplrLike | undefined => {
 export const isInstalled = (id: WalletId): boolean => (id === 'zunia' ? true : !!injected(id));
 
 /**
- * Chain ID to use per wallet. EightSaf lists testnet as safrochain-testnet-1, while the RPC node reports
- * safro-testnet-1, which Keplr-style wallets must match. To confirm with each wallet team.
+ * Chain IDs to try per wallet, in order.
+ * - Keplr, Leap, Cosmostation: the ID reported by the RPC node (suggested to the wallet if unknown).
+ * - EightSaf: tested by the author, its dApp API only accepts "safrochain-1" and refuses suggestions
+ *   ("This wallet only supports safrochain-1"). Sign-in uses an off-chain ADR-036 signature with an empty chain_id,
+ *   so signing under the mainnet ID moves no funds and yields the same address (same key, same addr_safro prefix).
+ *   The testnet ID is kept as a fallback in case a later version supports it.
  */
-const chainIdFor = (id: WalletId) => (id === 'eightsaf' ? CHAIN.testnet.walletChainId : CHAIN.testnet.rpcChainId);
+const chainCandidates = (id: WalletId): string[] =>
+  id === 'eightsaf' ? ['safrochain-1', CHAIN.testnet.walletChainId] : [CHAIN.testnet.rpcChainId];
 
 const chainInfo = () => {
   const cur = { coinDenom: CHAIN.display, coinMinimalDenom: CHAIN.denom, coinDecimals: CHAIN.decimals };
@@ -74,26 +79,45 @@ const mapError = (e: unknown): WalletError => {
   return new WalletError('failed', msg);
 };
 
+const isReject = (e: unknown) => /reject|denied|declin|cancel/i.test(String((e as Error)?.message ?? ''));
+/** Some wallets say which chain they accept: 'This wallet only supports "safrochain-1"'. */
+const supportedHint = (e: unknown): string | undefined => /only supports "([^"]+)"/.exec(String((e as Error)?.message ?? ''))?.[1];
+
+async function openChain(w: KeplrLike, id: WalletId, chainId: string): Promise<string> {
+  try {
+    await w.enable(chainId);
+  } catch (first) {
+    // Ask the wallet directly first. Only if it does not know the chain do we suggest it, then retry.
+    // EightSaf is never asked: it uses the network chosen in the extension and refuses suggestions.
+    if (isReject(first) || id === 'eightsaf' || !w.experimentalSuggestChain) throw first;
+    await w.experimentalSuggestChain({ ...chainInfo(), chainId });
+    await w.enable(chainId);
+  }
+  return (await w.getKey(chainId)).bech32Address;
+}
+
 export async function connectInjected(id: Exclude<WalletId, 'zunia'>): Promise<Signer> {
   const w = injected(id);
   if (!w) throw new WalletError('not_installed');
   if (typeof w.signArbitrary !== 'function' || typeof w.getKey !== 'function') throw new WalletError('unsupported');
-  const chainId = chainIdFor(id);
-  try {
-    // Ask the wallet directly first. Only if it does not know the chain do we suggest it, then retry.
-    // (This is also what Interchain Kit's generic Cosmos wallet does with window.eightsaf.)
+  const queue = [...chainCandidates(id)];
+  const tried = new Set<string>();
+  let last: unknown;
+  while (queue.length) {
+    const chainId = queue.shift()!;
+    if (tried.has(chainId)) continue;
+    tried.add(chainId);
     try {
-      await w.enable(chainId);
-    } catch (first) {
-      if (!w.experimentalSuggestChain || /reject|denied|declin|cancel/i.test(String((first as Error)?.message))) throw first;
-      await w.experimentalSuggestChain({ ...chainInfo(), chainId });
-      await w.enable(chainId);
+      const address = await openChain(w, id, chainId);
+      return { kind: id, address, sign: (m) => w.signArbitrary(chainId, address, m).catch((e: unknown) => { throw mapError(e); }) };
+    } catch (e) {
+      last = e;
+      if (isReject(e)) break; // the user said no: do not keep asking
+      const hint = supportedHint(e);
+      if (hint) queue.unshift(hint);
     }
-    const { bech32Address } = await w.getKey(chainId);
-    return { kind: id, address: bech32Address, sign: (m) => w.signArbitrary(chainId, bech32Address, m).catch((e: unknown) => { throw mapError(e); }) };
-  } catch (e) {
-    throw mapError(e);
   }
+  throw mapError(last);
 }
 
 const zuniaChain = () => ({

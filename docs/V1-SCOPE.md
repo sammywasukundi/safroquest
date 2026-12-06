@@ -2,7 +2,7 @@
 
 ## Done and tested
 
-- Monorepo, TypeScript, 17 automated tests (wallet derivation for 12/24 words, ADR-036 sign/verify, anti-repeat engine, auth, admin, contributions).
+- Monorepo, TypeScript, 22 automated tests (wallet derivation for 12/24 words, ADR-036 sign/verify and cross-checks, anti-repeat engine, auth, admin, contributions, wallet adapters against fake wallets).
 - A headless-browser run of: sign-up with 24 words, backup check, PIN, dashboard, quest, wrong/right PIN on the phrase, French and dark mode, reload, back-office, sign-out and PIN sign-in.
 
 ## Not done yet (honest list)

@@ -19,7 +19,7 @@ npm run dev
 Ouvrez <http://localhost:5173>. En développement, **le premier compte créé devient administrateur** (Réglages, puis « Ouvrir le back-office »).
 
 - Page vitrine et blog : `npm run dev:landing` (http://localhost:5174).
-- Tests : `npm test` (17 tests), types : `npm run typecheck`, build : `npm run build`.
+- Tests : `npm test` (22 tests), types : `npm run typecheck`, build : `npm run build`.
 - Guide de test complet (téléphone, wallets, Windows/WSL) : [docs/TESTING.md](docs/TESTING.md).
 - Périmètre et limites de la V1 : [docs/V1-SCOPE.md](docs/V1-SCOPE.md). Wallets : [docs/WALLETS.md](docs/WALLETS.md). Notifications : [docs/NOTIFICATIONS.md](docs/NOTIFICATIONS.md).
 

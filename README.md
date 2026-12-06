@@ -41,7 +41,7 @@ Open <http://localhost:5173>. The API runs on port 8787. In development the **fi
 
 ```bash
 npm run dev:landing # showcase site and blog on http://localhost:5174
-npm test            # unit and API tests (17)
+npm test            # unit and API tests (22)
 npm run typecheck   # TypeScript, all packages
 npm run build       # production build of the web app
 ```
@@ -77,5 +77,3 @@ V1.2 On-chain registry and badges (CW721), weekly draw, Web Push. See the full s
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-
