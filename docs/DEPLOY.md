@@ -62,7 +62,7 @@ Free Render services go to sleep after a while without traffic and take up to a 
 4. Deploy, then put the Vercel address into `CORS_ORIGINS` on Render and redeploy the API.
 
 ### 2.4 Use it on your phone
-Open the Vercel address on your phone. In Chrome, menu, "Add to Home screen" or "Install app". It opens like an app. The same address works for a Telegram Mini App later.
+Open the Vercel address on your phone. In Chrome, menu, "Add to Home screen" or "Install app". It opens like an app. The same address works for a Telegram Mini App later.//
 
 ## 3. Checks and fixes
 
