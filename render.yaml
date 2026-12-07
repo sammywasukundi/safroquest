@@ -1,0 +1,25 @@
+# Render Blueprint for the SafroQuest API. New, Blueprint, pick this repository.
+services:
+  - type: web
+    name: safroquest-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run start -w @safroquest/api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DEV_ADMIN
+        value: "0"
+      # The web app address(es), comma-separated. Example: https://safroquest.vercel.app
+      - key: CORS_ORIGINS
+        sync: false
+      # Your wallet address (addr_safro1...), so your account is the admin. Comma-separated for several.
+      - key: ADMIN_ADDRESSES
+        sync: false
+      # Postgres connection string (Neon or Supabase). Without it, data would be lost on every restart.
+      - key: DATABASE_URL
+        sync: false

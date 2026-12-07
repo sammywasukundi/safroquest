@@ -36,14 +36,19 @@ export function publicUser(u: User) {
   };
 }
 
-export interface BuildOptions { config?: Partial<Config>; dbFile?: string | null }
+export interface BuildOptions { config?: Partial<Config>; dbFile?: string | null; db?: Db }
+
+export function loadSeed(file: string = defaultConfig.seedFile): Question[] {
+  return JSON.parse(fs.readFileSync(file, 'utf8')) as Question[];
+}
 
 export function buildApp(opts: BuildOptions = {}) {
   const config: Config = { ...defaultConfig, ...opts.config };
-  const seed = JSON.parse(fs.readFileSync(config.seedFile, 'utf8')) as Question[];
-  const db = new Db(opts.dbFile === undefined ? config.dbFile : opts.dbFile, seed);
+  const seed = opts.db ? [] : loadSeed(config.seedFile);
+  const db = opts.db ?? Db.local(opts.dbFile === undefined ? config.dbFile : opts.dbFile, seed);
   const S = db.state;
-  const app = Fastify({ logger: false });
+  // Behind a host's proxy (Render, Fly...), trust X-Forwarded-For so rate limits apply per visitor, not per proxy.
+  const app = Fastify({ logger: false, trustProxy: true });
   void app.register(cors, { origin: config.corsOrigins, methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] });
 
   // --- helpers -------------------------------------------------------------
@@ -148,6 +153,8 @@ export function buildApp(opts: BuildOptions = {}) {
       S.users[user.id] = user;
       log(user, 'welcome');
     }
+    // Admin rights follow ADMIN_ADDRESSES at every sign-in, so an account created before the address was listed is upgraded.
+    if (config.adminAddresses.includes(address) && user.role !== 'admin') user.role = 'admin';
     const token = randomBytes(32).toString('base64url');
     S.sessions[token] = { userId: user.id, expires: Date.now() + config.sessionDays * 86_400_000 };
     db.save();

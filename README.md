@@ -37,11 +37,11 @@ npm run dev
 ```
 
 Open <http://localhost:5173>. The API runs on port 8787. In development the **first account you create becomes admin**
-(Settings, then "Open back-office"). Full testing guide, including phone, wallets and Windows/WSL: [docs/TESTING.md](docs/TESTING.md).
+(Settings, then "Open back-office"). Full testing guide, including wallets and Windows/WSL: [docs/TESTING.md](docs/TESTING.md). **Phone and hosting (tunnel, Vercel, Render, Neon): [docs/DEPLOY.md](docs/DEPLOY.md).**
 
 ```bash
 npm run dev:landing # showcase site and blog on http://localhost:5174
-npm test            # unit and API tests (22)
+npm test            # unit and API tests (25)
 npm run typecheck   # TypeScript, all packages
 npm run build       # production build of the web app
 ```

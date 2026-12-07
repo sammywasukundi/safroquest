@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { generatePhrase, signArbitrary, walletFromPhrase, HISTORY_WINDOW } from '@safroquest/shared';
-import { buildApp } from './app.ts';
+import { buildApp, loadSeed } from './app.ts';
+import { Db } from './db.ts';
 import { pickQuestion, shuffledOrder } from './engine.ts';
 
 const origin = { origin: 'http://localhost:5173' };
@@ -122,5 +123,17 @@ describe('API', () => {
     expect(d.xp).toBe(30);
     const n = (await app.inject({ method: 'GET', url: '/api/notifications', headers: as(p.token) })).json() as { type: string }[];
     expect(n[0]!.type).toBe('contribution');
+  });
+
+  it('upgrades an existing account to admin once its address is listed in ADMIN_ADDRESSES', async () => {
+    const db = Db.local(null, loadSeed());
+    const phrase = generatePhrase(12);
+    const address = walletFromPhrase(phrase).address;
+    const first = buildApp({ db, config: { devAdmin: false, adminAddresses: [] } });
+    const a = (await signIn(first, 'late_admin', phrase)).res.json() as { user: { role: string } };
+    expect(a.user.role).toBe('player');
+    const second = buildApp({ db, config: { devAdmin: false, adminAddresses: [address] } });
+    const b = (await signIn(second, 'late_admin', phrase)).res.json() as { user: { role: string } };
+    expect(b.user.role).toBe('admin');
   });
 });

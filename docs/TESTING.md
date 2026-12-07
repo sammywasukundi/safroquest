@@ -30,12 +30,14 @@ Windows forwards `localhost` into WSL2, so <http://localhost:5173> works from yo
 ## 3. Automated tests
 
 ```bash
-npm test           # shared (wallet, ADR-036) and API (auth, engine, admin), wallet adapters: 22 tests
+npm test           # shared (wallet, ADR-036) and API (auth, engine, admin), wallet adapters, Postgres store: 25 tests
 npm run typecheck
 npm run build
 ```
 
 ## 4. Testing on a phone
+
+Full walkthrough, including hosting on Vercel and Render: [DEPLOY.md](DEPLOY.md). In short:
 
 `http://<your-PC-IP>:5173` over Wi-Fi works for layout checks, **but the wallet vault will not work**: browsers only allow WebCrypto on HTTPS or `localhost`.
 Use one of these instead:

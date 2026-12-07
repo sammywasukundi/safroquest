@@ -7,6 +7,8 @@ const isProd = process.env.NODE_ENV === 'production';
 export const config = {
   port: Number(process.env.PORT ?? 8787),
   dbFile: process.env.DB_FILE ?? here('../data/db.json'),
+  /** When set (Neon, Supabase, Render Postgres...), data is stored in Postgres instead of a local file. */
+  databaseUrl: process.env.DATABASE_URL ?? '',
   seedFile: here('../data/questions.seed.json'),
   corsOrigins: (process.env.CORS_ORIGINS ?? 'http://localhost:5173,http://127.0.0.1:5173').split(',').map((s) => s.trim()),
   /** In development the first account created becomes admin, so you can test the back-office. */

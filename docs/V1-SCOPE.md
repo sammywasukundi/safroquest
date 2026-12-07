@@ -2,7 +2,7 @@
 
 ## Done and tested
 
-- Monorepo, TypeScript, 22 automated tests (wallet derivation for 12/24 words, ADR-036 sign/verify and cross-checks, anti-repeat engine, auth, admin, contributions, wallet adapters against fake wallets).
+- Monorepo, TypeScript, 25 automated tests (wallet derivation for 12/24 words, ADR-036 sign/verify and cross-checks, anti-repeat engine, auth, admin, contributions, wallet adapters against fake wallets).
 - A headless-browser run of: sign-up with 24 words, backup check, PIN, dashboard, quest, wrong/right PIN on the phrase, French and dark mode, reload, back-office, sign-out and PIN sign-in.
 
 ## Not done yet (honest list)
@@ -13,7 +13,7 @@
 | Contract not compiled | Written without a Rust toolchain | `cargo test`, then review |
 | No on-chain XP or badges | V1 stores XP in the API | V1.2: oracle service sends `award_batch` |
 | Starter bank of 17 questions, no rank gating | Needs 60+ per rank to gate by rank | AI pipeline with human review (V1.1) |
-| JSON file store | Fine locally, not for production | PostgreSQL with the same shapes |
+| One-row JSON store (file locally, Postgres when hosted) | Fine for a pilot, not for thousands of players | Proper PostgreSQL tables |
 | Session token in `localStorage` | Simple for V1 | `httpOnly` cookies plus refresh rotation |
 | No Telegram login, no push | Personal notifications are in-app only | See NOTIFICATIONS.md |
 | Boss missions on testnet | Needs transaction building with CosmJS | V1.1 |
